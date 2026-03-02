@@ -61,3 +61,4 @@ def calc_stats(repo: InMemoryRepo) -> dict[str, Any]:
         "with_email": with_email,
         "top_domain": max(domains, key=domains.get) if domains else None,
     }
+
