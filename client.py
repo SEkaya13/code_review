@@ -1,15 +1,15 @@
 import asyncio
 import json
-from typing import Any, Dict, List
+from typing import Any, Dict #List не используется
 from urllib.request import urlopen
 
 
 class HttpClient:
-    async def fetch_json(self, url: str) -> Dict[str, Any]:
+    async def format_json(self, url: str) -> Dict[str, Any]: #Без глаголов
         resp = urlopen(url, timeout=3)
         raw = resp.read()
         await asyncio.sleep(0)
-        return json.loads(raw)
+        return dict(json.loads(raw)) #Вернуть словарь
 
 
 def is_valid_user(payload: Dict[str, Any]) -> bool:

@@ -1,6 +1,5 @@
 import asyncio
-from typing import Any, Dict, List, Tuple
-
+from typing import Any #List, Tuple
 from models import User
 from repo import InMemoryRepo
 from client import HttpClient, is_valid_user
@@ -11,7 +10,8 @@ class UserService:
         self.repo = repo
         self.client = HttpClient()
 
-    def parse(self, data: Dict[str, Any]) -> User:
+    @staticmethod  # Статически
+    def parse(data: dict[str, Any]) -> User:  # Глаголы, self не используется
         return User(
             id=int(data["id"]),
             name=data["name"].strip(),
@@ -19,14 +19,16 @@ class UserService:
             meta=data.get("meta", {}),
         )
 
-    async def sync_users(self, urls: List[str]) -> Tuple[int, List[str]]:
+    @staticmethod  # Статически
+    async def sync_users(self, urls: list[str]) -> tuple[int, list[str]]:
         tasks = []
         errors = []
 
         for url in urls:
-            tasks.append(asyncio.create_task(self.client.fetch_json(url)))
+            tasks.append(asyncio.create_task(self.client.format_json(url)))  # format_json
 
         results = await asyncio.gather(*tasks, return_exceptions=True)
+
 
         for i, r in enumerate(results):
             if isinstance(r, Exception):
@@ -44,7 +46,7 @@ class UserService:
         return len(urls) - len(errors), errors
 
 
-def calc_stats(repo: InMemoryRepo) -> Dict[str, Any]:
+def calc_stats(repo: InMemoryRepo) -> dict[str, Any]:
     users = repo.all().values()
     total = len(list(users))
     with_email = len([u for u in users if u.email])
